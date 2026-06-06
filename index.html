@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C8: Probability Modeling</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>G10 T3 L4: Continuous Probability Modeling</h1>
+    <p><strong>Student:</strong> [Tu nombre] | <strong>Teacher:</strong> Nicolás López Cuéllar</p>
+
+    <div class="card">
+      <h2>C8: Arrastra el mouse sobre la gráfica para seleccionar área</h2>
+
+      <label>Distribution:
+        <select id="distType">
+          <option value="uniform">1. Uniform</option>
+          <option value="triangular">2. Triangular</option>
+          <option value="linear">3. Linear</option>
+          <option value="piecewise">4. Piecewise</option>
+          <option value="normal">5. Normal</option>
+        </select>
+      </label>
+
+      <div id="params"></div>
+
+      <div class="result-box">
+        <p>Intervalo: <span id="interval">[0, 0]</span></p>
+        <p>Probabilidad P(a < X < b): <span id="prob">0.0000</span></p>
+        <p>Área total: <span id="total">1.0000</span></p>
+      </div>
+
+      <div class="chart-wrapper">
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>AI Development Record</h2>
+      <p>AI assistance: <a href="https://meta.ai" target="_blank">Meta AI - June 6, 2026</a></p>
+    </div>
+    <div class="card">
+      <h2>C9: Application Mode - Real Data Analysis</h2>
+
+      <label>Select Dataset:
+        <select id="datasetSelect">
+          <option value="">-- Choose a dataset --</option>
+          <option value="ages">Student Ages</option>
+          <option value="testscores">Test Scores</option>
+          <option value="heights">Student Heights</option>
+        </select>
+      </label>
+
+      <div id="dataDisplay" style="display:none;">
+        <h3 id="dataTitle"></h3>
+        <p><strong>Sample Size:</strong> <span id="sampleSize">0</span></p>
+        <p><strong>Mean:</strong> <span id="dataMean">0</span> | <strong>Std Dev:</strong> <span id="dataStdDev">0</span></p>
+
+        <label>Choose distribution to fit:
+          <select id="fitDist">
+            <option value="normal">Normal Distribution</option>
+            <option value="uniform">Uniform Distribution</option>
+            <option value="triangular">Triangular Distribution</option>
+          </select>
+        </label>
+        <button onclick="fitDistribution()">Fit Distribution & Overlay</button>
+
+        <div class="chart-wrapper">
+          <canvas id="dataChart"></canvas>
+        </div>
+
+        <div class="result-box">
+          <h3>Probability Questions</h3>
+          <label>P(X < a): <input type="number" id="dataBelow" step="0.1"> <button onclick="calcDataProb('below')">Calculate</button></label>
+          <label>P(X > b): <input type="number" id="dataAbove" step="0.1"> <button onclick="calcDataProb('above')">Calculate</button></label>
+          <label>P(c < X < d): <input type="number" id="dataFrom" step="0.1" placeholder="c"> <input type="number" id="dataTo" step="0.1" placeholder="d"> <button onclick="calcDataProb('between')">Calculate</button></label>
+          <p>Result: <span id="dataProbResult">-</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
